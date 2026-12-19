@@ -1,0 +1,168 @@
+:root {
+  /* Fonts (overridable by the Appearance addon). Latin font first, then a
+     Japanese font for CJK glyphs the latin font lacks. */
+  --font-en: 'Segoe UI', Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-ja: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', Meiryo, sans-serif;
+  font-family: var(--font-en), var(--font-ja);
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Color palette (overridable by the Appearance addon) */
+  --color-lightest: #EBF4DD;
+  --color-light: #90AB8B;
+  --color-primary: #5A7863;
+  --color-dark: #3B4953;
+  --color-white: #ffffff;
+  --color-black: #1a1a1a;
+  --color-danger: #dc3545;
+  --color-chip: #DCEACE;
+  --color-panel2: #F4F9EE;
+
+  color-scheme: light;
+  color: var(--color-dark);
+  background-color: var(--color-lightest);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: flex-start;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-lightest);
+}
+
+#root {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  box-shadow: 0 0 20px rgba(59, 73, 83, 0.1);
+}
+
+/* Auth specific styles */
+input, select, textarea {
+  border: 2px solid var(--color-light);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(90, 120, 99, 0.2);
+}
+
+button, .llm-login-link {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.llm-login-link {
+  font-family: Arial, sans-serif;
+  line-height: normal;
+}
+
+button:hover:not(:disabled), .llm-login-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 73, 83, 0.2);
+}
+
+button:active:not(:disabled), .llm-login-link:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  background-color: #ccc !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Card styles */
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-light);
+  border-radius: 12px;
+  padding: 16px;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(59, 73, 83, 0.15);
+}
+
+/* Mobile optimizations */
+@media (max-width: 600px) {
+  .experiment-list > div {
+    padding: 20px !important;
+  }
+  input, button, select, .llm-login-link {
+    font-size: 16px !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-lightest);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Note images not yet fetched (see utils/lazyImages.js): a light box keeps
+   the layout stable until the bytes arrive. While the bytes are being
+   fetched (data-lazy-loading) a slow shimmer shows that loading is in
+   progress; both attributes are removed once the image has loaded. */
+img[data-lazy-upload], img[data-lazy-loading] {
+  min-width: 48px;
+  min-height: 48px;
+  background-color: #EEF2E8;
+  border: 1px dashed #B8C4B0;
+  box-sizing: border-box;
+}
+img[data-lazy-loading] {
+  background-image: linear-gradient(100deg, #EEF2E8 30%, #FBFDF7 50%, #EEF2E8 70%);
+  background-size: 200% 100%;
+  animation: lazy-shimmer 1.4s linear infinite;
+}
+@keyframes lazy-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  img[data-lazy-loading] { animation: none; }
+}
+img[data-lazy-error] {
+  min-width: 48px;
+  min-height: 48px;
+  background-color: #F8E5E5;
+  border: 1px dashed #D9A0A0;
+}

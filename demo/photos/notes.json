@@ -1,0 +1,48 @@
+{
+  "P1": {
+    "sha256": "56be54f789c2ec0fca94f2c85ae27819145ef68ff26bd1f20a281da6a2d4fc29",
+    "lines": [
+      "2026-12-01   Precipitation of X/Y polymers",
+      "Samples: Homo-X, Homo-Y, XY-50 (copolymer, X:Y=50:50)",
+      "Each 0.5 g in THF 5 mL",
+      "Drop into methanol 50 mL, stirring",
+      "Filter, dry in vacuum at 40 °C, 12 h",
+      "2026-12-02",
+      "Result",
+      "Homo-X: white fine powder, small flakes, 0.46 g",
+      "Homo-Y: white powder, large flat chunks, 0.44 g",
+      "XY-50: few small flakes, 0.41 g",
+      "Next: NMR for composition."
+    ],
+    "date": "2026-12-01",
+    "title": "Precipitation of X/Y polymers",
+    "sample_name": "XY-50",
+    "question": {
+      "en": "What is written on this label?",
+      "ja": "このラベルには何と書いてありますか?"
+    }
+  },
+  "P1J": {
+    "sha256": "d66401d1164b2a222f887f2b78fb4d6f6585a990e7431ceed04533a4bb0a8af0",
+    "lines": [
+      "2026/12/01   X/Y ポリマーの析出",
+      "試料: Homo-X、Homo-Y、XY-50(コポリマー、X:Y=50:50)",
+      "各 0.5 g を THF 5 mL に溶解",
+      "メタノール 50 mL に攪拌しながら滴下",
+      "ろ過し、40 °C で 12 時間真空乾燥",
+      "2026/12/02",
+      "結果",
+      "Homo-X: 白色の細かい粉末、小さな薄片、0.46 g",
+      "Homo-Y: 白色の粉末、大きな平たい塊、0.44 g",
+      "XY-50: 小さな薄片が少量、0.41 g",
+      "次: NMR で組成を確認"
+    ],
+    "date": "2026-12-01",
+    "title": "X/Y ポリマーの析出",
+    "sample_name": "XY-50",
+    "question": {
+      "en": "What is written on this label?",
+      "ja": "このラベルには何と書いてありますか?"
+    }
+  }
+}

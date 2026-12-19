@@ -1,0 +1,142 @@
+name: benchlens-demo
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DEMO_DB_ROOT_PASSWORD:?Run demo/up.sh}
+      MYSQL_DATABASE: ${DEMO_DB_NAME:?Run demo/up.sh}
+      MYSQL_USER: ${DEMO_DB_USER:?Run demo/up.sh}
+      MYSQL_PASSWORD: ${DEMO_DB_PASSWORD:?Run demo/up.sh}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -Nse "SELECT 1"']
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  # One-shot: the named volumes are created root-owned; eLabFTW runs as 1000:1000.
+  # Only touches this project's own volumes.
+  init-volumes:
+    image: elabftw/elabimg:6.1.0
+    user: "0:0"
+    entrypoint: [sh, -c, "chown -R 1000:1000 /var/lib/elabftw/uploads /var/lib/elabftw/exports /var/cache/elabftw"]
+    restart: "no"
+    volumes:
+      - elab-uploads:/var/lib/elabftw/uploads
+      - elab-exports:/var/lib/elabftw/exports
+      - elab-cache:/var/cache/elabftw
+
+  elabftw-demo:
+    image: elabftw/elabimg:6.1.0
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /run:mode=755,uid=1000,gid=1000,exec,nosuid,nodev,size=64m
+      - /tmp:uid=1000,gid=1000,mode=1777
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: ${DEMO_DB_NAME:?Run demo/up.sh}
+      DB_USER: ${DEMO_DB_USER:?Run demo/up.sh}
+      DB_PASSWORD: ${DEMO_DB_PASSWORD:?Run demo/up.sh}
+      SECRET_KEY: ${DEMO_ELAB_SECRET_KEY:?Run demo/up.sh}
+      DISABLE_HTTPS: "false"
+      GENERATE_TLS_CERT: "true"
+      SITE_URL: https://elabftw-demo:8080
+      TZ: Asia/Tokyo
+      PHP_TIMEZONE: Asia/Tokyo
+    volumes:
+      - elab-uploads:/var/lib/elabftw/uploads
+      - elab-exports:/var/lib/elabftw/exports
+      - elab-cache:/var/cache/elabftw
+    depends_on:
+      mysql:
+        condition: service_healthy
+      init-volumes:
+        condition: service_completed_successfully
+    healthcheck:
+      # Database may be unpopulated on the first start. Check the TLS listener,
+      # not a database-dependent page; seed verification checks the API later.
+      test: [CMD-SHELL, 'nc -z 127.0.0.1 8080']
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  benchlens:
+    image: benchlens-demo-benchlens
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        INSTALL_LLM_CLI: both
+    environment:
+      JWT_SECRET: ${DEMO_JWT_SECRET:?Run demo/up.sh}
+      SESSION_COOKIE_SECURE: "false"
+      TLS_VERIFY: "false"
+      PRESET_ELABFTW_URLS: Demo eLabFTW|https://elabftw-demo:8080
+      # proxy_policy.py accepts comma-separated origins, including scheme/port.
+      PROXY_ALLOWED_HOSTS: https://elabftw-demo:8080
+      ALLOWED_HOSTS: benchlens
+      LLM_CONFIG: /demo-llm-config.json
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - app-data:/app/data
+      - llm-homes:/app/llm-homes
+      - ./llm-config.json:/demo-llm-config.json:ro
+    depends_on:
+      elabftw-demo:
+        condition: service_healthy
+
+  benchlens-noai:
+    profiles: [noai]
+    image: benchlens-demo-benchlens
+    pull_policy: never
+    environment:
+      JWT_SECRET: ${DEMO_JWT_SECRET:?Run demo/up.sh}
+      SESSION_COOKIE_SECURE: "false"
+      TLS_VERIFY: "false"
+      PRESET_ELABFTW_URLS: Demo eLabFTW|https://elabftw-demo:8080
+      # proxy_policy.py accepts comma-separated origins, including scheme/port.
+      PROXY_ALLOWED_HOSTS: https://elabftw-demo:8080
+      ALLOWED_HOSTS: benchlens-noai
+    volumes:
+      - app-data-noai:/app/data
+    depends_on:
+      elabftw-demo:
+        condition: service_healthy
+
+  capture:
+    profiles: [capture]
+    build:
+      context: ./capture
+      dockerfile: Dockerfile
+    environment:
+      DEMO_APP_URL: http://benchlens:8081
+      DEMO_APP_URL_NOAI: http://benchlens-noai:8081
+      DEMO_ELAB_URL: https://elabftw-demo:8080
+      DEMO_ELAB_PASSWORD: ${DEMO_ELAB_PASSWORD:?Run demo/up.sh}
+      DEMO_APP_PASSWORD: ${DEMO_APP_PASSWORD:?Run demo/up.sh}
+      DEMO_API_KEY: ${DEMO_API_KEY:?Run demo/up.sh}
+      TZ: Asia/Tokyo
+    volumes:
+      - ./capture:/capture:ro
+      - ./llm-config.json:/demo-llm-config.json:ro
+      - ./seed:/seed:ro
+      - ./photos:/photos:ro
+      - ./placeholders:/placeholders:ro
+      - ../docs/media:/media
+      - ./out:/out
+
+volumes:
+  mysql-data:
+  elab-uploads:
+  elab-exports:
+  elab-cache:
+  app-data:
+  app-data-noai:
+  llm-homes:

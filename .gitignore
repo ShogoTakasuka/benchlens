@@ -1,0 +1,64 @@
+# Secrets / environment
+.env
+.env.*
+# ...but keep the committed template
+!.env.example
+
+# Database & runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+server.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# macOS
+.DS_Store
+._*
+
+# Editor
+.vscode/
+.idea/
+
+# 論文参考文献 PDF(再配布ライセンスの都合で Git 管理外。
+# 再取得は paper/references/papers/ の download_pdfs.sh と fetch_failed_pdfs.py で可能)
+paper/references/papers/**/*.pdf
+
+# Local deployment override (per-machine)
+docker-compose.override.yml
+
+# Claude Code local settings
+.claude/
+docker-compose.candidate.yml
+data-candidate/
+
+# Timestamped backup files
+*.bak.*
+
+# BenchLens demo media (demo/README.md)
+demo/.data/
+demo/out/
+
+# Only sanitized, canonical demo photos may be tracked.
+demo/photos-inbox/
+demo/photos/*
+!demo/photos/P1.jpg
+!demo/photos/P[3-7].jpg
+!demo/photos/P1J.jpg
+!demo/photos/.clean.json
+!demo/photos/notes.json
+!demo/photos/README.md

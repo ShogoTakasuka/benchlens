@@ -1,0 +1,9 @@
+{
+  "attachments": "添付資料(文字にしたもの)",
+  "user": "利用者",
+  "assistant": "アシスタント",
+  "history": "これまでの会話",
+  "current": "いまの利用者の発言",
+  "instructions": "指示",
+  "conversation": "会話"
+}

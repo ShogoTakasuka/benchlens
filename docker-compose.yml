@@ -1,0 +1,58 @@
+# Base compose file (no GPU). Works on any machine for local development.
+# On a GPU server, enable the bundled Ollama and layer the GPU override:
+#   docker compose --profile llm -f docker-compose.yml -f docker-compose.gpu.yml up -d
+services:
+  # Local vision-model server. Only started when you opt in to the AI
+  # features with the "llm" profile:
+  #   docker compose --profile llm up -d --build
+  # Without the profile no model server runs.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    restart: unless-stopped
+    environment:
+      # Release model memory shortly after each request (courtesy on shared hosts).
+      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-5m}
+    volumes:
+      - ollama-data:/root/.ollama
+    # Intentionally no `ports:` — Ollama is reachable only from mobile-app
+    # over the internal compose network.
+
+  mobile-app:
+    build:
+      context: .
+    restart: unless-stopped
+    # Allow more open files and rotate container logs.
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      # Default binds to loopback only; reach it via an SSH tunnel
+      # (ssh -L 8081:localhost:8081 <host>). Set BIND_ADDR=0.0.0.0 to expose
+      # on the network once the server admin approves it. HOST_PORT lets the
+      # published port differ from the app's internal 8081 (e.g. when the
+      # firewall only allows a specific port).
+      - "${BIND_ADDR:-127.0.0.1}:${HOST_PORT:-8081}:8081"
+    # Copy .env.example to .env and set at least JWT_SECRET (see README).
+    # Optional so that `docker compose config` works before .env exists; the
+    # app itself refuses to start without a real JWT_SECRET.
+    env_file:
+      - path: .env
+        required: false
+    # All application settings come from .env (env_file above): what you
+    # write there is exactly what the container sees. Nothing is re-declared
+    # here, so shell variables cannot silently override your .env.
+    volumes:
+      - app-data:/app/data
+      - llm-homes:/app/llm-homes
+
+volumes:
+  ollama-data:
+  app-data:
+  llm-homes:

@@ -1,0 +1,9 @@
+{
+  "attachments": "Attachments (converted to text)",
+  "user": "User",
+  "assistant": "Assistant",
+  "history": "Conversation so far",
+  "current": "Current user message",
+  "instructions": "Instructions",
+  "conversation": "Conversation"
+}

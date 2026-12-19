@@ -1,0 +1,12 @@
+# GPU override for NVIDIA hosts (requires nvidia-container-toolkit on the host).
+# Usage:
+#   docker compose --profile llm -f docker-compose.yml -f docker-compose.gpu.yml up -d
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

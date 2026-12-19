@@ -1,0 +1,11 @@
+{
+  "base_image": "mcr.microsoft.com/playwright/python:v1.65.2-noble",
+  "changed_at": "2026-12-01T09:43:27+00:00",
+  "chromium": "159.0.8154.6",
+  "elabftw": "6.1.0",
+  "ffmpeg": "7:6.1.1-3ubuntu5",
+  "fonts-noto-cjk": "1:20230817+repack1-3",
+  "fonts-noto-color-emoji": "2.047-0ubuntu0.24.04.1",
+  "fonts-noto-core": "20201225-2",
+  "playwright": "1.65.2"
+}

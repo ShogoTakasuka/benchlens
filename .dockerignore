@@ -1,0 +1,26 @@
+# Keep the build context small and never send local state to the daemon.
+.git
+.venv
+venv
+__pycache__
+*.pyc
+**/__pycache__
+**/*.pyc
+data/
+.env
+.env.*
+!.env.example
+frontend/node_modules
+frontend/dist
+paper/
+NOTES.md
+CLAUDE.md
+.claude/
+docker-compose.override.yml
+tests/
+*.log
+# Demo secrets/output must never enter the app build context.
+demo/
+docs/media/
+data-candidate/
+docker-compose.candidate.yml

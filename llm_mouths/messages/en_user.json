@@ -1,0 +1,15 @@
+{
+  "model_not_listed": "The model \"{model}\" was not found in the provider's model list. It may still work.",
+  "backend_unavailable": "This AI is unavailable. Please tell your administrator.",
+  "images_unsupported": "This AI does not accept images. Remove the images or choose another AI.",
+  "key_env_missing": "This AI is unavailable. Please tell your administrator.",
+  "login_not_applicable": "You do not need to sign in for this AI.",
+  "login_path_unsafe": "Sign-in cannot continue. Please tell your administrator.",
+  "mouth_not_found": "The selected AI was not found. Please choose again from the list.",
+  "no_model": "This model is unavailable. Choose another model or tell your administrator.",
+  "not_confirmed": "This AI is awaiting a check before use. Please tell your administrator.",
+  "retired_kind": "This AI is unavailable. Choose another AI or tell your administrator.",
+  "user_config_loaded": "The reply was discarded because safety could not be checked. Please tell your administrator.",
+  "login_detaching": "Wait a moment and try again.",
+  "commands_busy": "The AI is busy right now. Please wait a moment and send it again."
+}
